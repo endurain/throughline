@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
+import DictionaryHero from '../components/DictionaryHero.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
@@ -9,41 +9,55 @@ import { site, links } from '../config/site';
 const problems = [
   {
     code: 'utm_source=(overwritten)',
-    title: 'UTMs get overwritten',
-    body: 'A visitor arrives from a paid click, comes back through organic search, and converts. Last-touch tools credit the search and the paid campaign looks like it did nothing.',
+    title: 'UTMs overwritten in the CRM',
+    body: 'A lead arrives from a paid campaign, comes back later, and the next form fill replaces the original source. The campaign that started it disappears from the record.',
   },
   {
     code: 'lead_source=Web',
-    title: 'Leads get misattributed',
-    body: 'Lead source fields default to "Web" or "Direct" because the hidden fields never populated. Campaign reports in the CRM are built on that.',
+    title: 'Leads credited to the wrong source',
+    body: 'Hidden fields never populated, so lead source defaults to "Web" or "Direct". Every campaign report in Salesforce is built on that.',
+  },
+  {
+    code: 'pardot_iframe: utm_*=""',
+    title: 'Embedded Pardot forms never see your UTMs',
+    body: 'An iframe form lives on another domain. Scripts on your page cannot fill its fields, so the campaign that brought the visitor stops at the edge of the form.',
   },
   {
     code: 'status=200, crm=null',
-    title: 'Forms fail silently',
-    body: 'The thank-you page loads, but the submission never reaches the CRM. Nobody notices until a sales rep asks where the leads went.',
+    title: 'Forms that submit but never arrive',
+    body: 'The thank-you page loads, the CRM gets nothing. Nobody notices until a sales rep asks where the leads went.',
   },
   {
     code: 'step_3 → ?',
-    title: 'Leaks nobody can see',
-    body: 'Traffic arrives and drops off between steps, and the tools only report on people who converted. The visitors who left are invisible.',
+    title: 'Drop-off nobody can see',
+    body: 'Traffic arrives and leaves between steps. Most tools report only on the people who converted, so the leaks stay invisible.',
+  },
+  {
+    code: 'ga4: path(lead) = n/a',
+    title: 'GA4 will not show one lead\'s path',
+    body: 'GA4 reports on sessions and audiences. Ask it which campaigns a specific lead touched, in order, before they filled in the form, and there is no answer you can act on.',
   },
 ];
 ---
 
 <BaseLayout>
-  <Hero
-    label="Funnel clarity"
-    title="See and fix what is leaking in your funnel."
-    subtitle={`Two ways to get there: ${site.product}, attribution software that shows the full path to conversion, or a done-for-you audit that finds the leaks and tells you what to fix first.`}
+  <DictionaryHero
+    kicker={site.domain}
+    syllables={['com', 'pe', 'ri', 'o']}
+    pronunciation="kom-ˈper-ē-ō"
+    etymology="comperiō"
+    partOfSpeech="verb"
+    definition="to learn, discover, ascertain or find out."
+    bridge="Which is the whole job. Comperio helps marketing teams find out where their leads really come from, and fix the tracking that hides it."
   >
     <Button href={links.bookAudit}>Book an audit</Button>
-    <Button href="/sightline" variant="secondary">Explore {site.product}</Button>
-  </Hero>
+    <Button href="/vantage" variant="secondary">Explore {site.product}</Button>
+  </DictionaryHero>
 
   <Section
     label="The problem"
     title="Most funnel reports are confidently wrong."
-    intro="Not because anyone is careless. Tracking breaks quietly, and the reports keep running on whatever data is left."
+    intro="Not because anyone is careless. Tracking breaks quietly, and the reports keep running on whatever data is left. These are the failures we find most often."
   >
     <div class="problems">
       {
@@ -60,24 +74,25 @@ const problems = [
 
   <Section tone="tint" label="Two paths" title="Software or done-for-you.">
     <div class="paths">
-      <Card label="Software" title={site.product} href="/sightline" cta={`See how ${site.product} works`}>
+      <Card label="Software" title={site.product} href="/vantage" cta={`See how ${site.product} works`}>
         <p>
-          Privacy-first multi-touch attribution. Captures every UTM and ad-click touch first-party, ties
-          repeat visits to a person, and shows the full path to conversion.
+          Privacy-first attribution you run on your own WordPress site. It records every campaign touch
+          first-party, ties repeat visits to a person, and shows the full path to conversion, including
+          the visitors who never converted. The data stays in your own database.
         </p>
         <ul>
-          <li>Multi-touch path view</li>
-          <li>Converters and non-converters</li>
-          <li>Works with common forms, Pardot and HubSpot</li>
+          <li>Full path per lead, plus the flow across all of them</li>
+          <li>Converters and the visitors who left</li>
+          <li>Fills the CRM fields your forms already have</li>
         </ul>
       </Card>
       <Card label="Services" title="Funnel & Attribution Audit" href="/services" cta="See what the audit covers" tone="navy">
         <p>
-          A fixed-price review of your tracking, forms, UTMs and CRM attribution. You get a written report
+          A fixed-price review of your tracking, UTMs, forms and CRM attribution. You get a written report
           of what is leaking, what it is likely costing, and a prioritized fix list.
         </p>
         <ul>
-          <li>Fixed price, starting at $1,500</li>
+          <li>Fixed price, agreed before work starts</li>
           <li>Findings call included</li>
           <li>Fee credited toward follow-on work</li>
         </ul>
@@ -108,7 +123,7 @@ const problems = [
       </div>
       <div class="cta-actions">
         <Button href={links.bookAudit}>Book an audit</Button>
-        <Button href="/sightline" variant="ghost-light">Explore {site.product}</Button>
+        <Button href="/vantage" variant="ghost-light">Explore {site.product}</Button>
       </div>
     </div>
   </Section>
@@ -123,6 +138,10 @@ const problems = [
 
     @include md {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include lg {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 

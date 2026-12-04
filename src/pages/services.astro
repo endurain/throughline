@@ -8,8 +8,9 @@ import { site } from '../config/site';
 const scope = [
   { area: 'Tracking integrity', detail: 'GA4 configuration, tags, triggers and events. Are the numbers you report being recorded the way you think?' },
   { area: 'UTM governance', detail: 'Naming conventions, consistency across channels, and where UTMs get lost or overwritten.' },
-  { area: 'Forms', detail: 'Every key form tested end to end: does it submit, and does the data reach the CRM with the right fields?' },
+  { area: 'Forms', detail: 'Every key form tested end to end, embedded Pardot and HubSpot iframes included: does it submit, and does the data reach the CRM with the right fields?' },
   { area: 'Attribution and CRM accuracy', detail: 'Pardot and Salesforce lead source, campaign mapping, and whether campaign reports reflect what happened.' },
+  { area: 'Consent and data loss', detail: 'How much of your traffic the cookie banner hides from your reports, and whether tags respect the choice visitors make.' },
   { area: 'Funnel drop-off', detail: 'Where visitors leave between steps, and which leaks are worth fixing first.' },
 ];
 
@@ -29,7 +30,7 @@ const ladder = [
   >
     <Button href="#book">Book an audit</Button>
     <Button href="#scope" variant="secondary">What it covers</Button>
-    <p slot="after" class="price mono">Fixed price &middot; from $1,500 to $2,500 depending on scope</p>
+    <p slot="after" class="price mono">Fixed price &middot; agreed on a short scoping call, before any work starts</p>
   </Hero>
 
   <Section label="Deliverable" title="What you get.">
@@ -94,8 +95,8 @@ const ladder = [
       <div>
         <h2>Book an audit.</h2>
         <p>
-          Send a short note about your stack and what is not adding up. We will reply with a scope and a
-          fixed price.
+          Send a short note about your stack and what is not adding up. We will set up a short call, then
+          send a scope and a fixed price.
         </p>
       </div>
       <div class="book-actions">

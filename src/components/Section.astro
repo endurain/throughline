@@ -5,14 +5,13 @@ interface Props {
   title?: string;
   intro?: string;
   tone?: 'salt' | 'navy' | 'tint';
-  narrow?: boolean;
 }
 
-const { id, label, title, intro, tone = 'salt', narrow = false } = Astro.props;
+const { id, label, title, intro, tone = 'salt' } = Astro.props;
 ---
 
 <section id={id} class:list={['section', tone]}>
-  <div class:list={['container', { narrow }]}>
+  <div class:list={['container']}>
     {
       (label || title || intro) && (
         <header class="head">
@@ -51,10 +50,6 @@ const { id, label, title, intro, tone = 'salt', narrow = false } = Astro.props;
     .intro {
       color: rgba($on-navy, 0.75);
     }
-  }
-
-  .narrow {
-    max-width: calc($prose-width + 2 * $gutter);
   }
 
   .head {

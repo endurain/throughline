@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 const tokens = fileURLToPath(new URL('./src/styles/_tokens.scss', import.meta.url));
 
 export default defineConfig({
-  // Set to the production domain once known (used for canonical URLs).
-  site: 'https://throughline.example',
+  // Production domain (used for canonical URLs).
+  site: 'https://getcomperio.com',
   output: 'static',
   vite: {
     css: {

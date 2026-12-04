@@ -1,27 +1,29 @@
 // Single source of truth for names, nav and CTA destinations.
-// All names are working placeholders: rename here and the whole site follows.
+// Rename here and the whole site follows.
 
 export const site = {
-  company: 'Throughline',
-  product: 'Sightline',
-  labs: 'Labs',
+  company: 'Comperio',
+  product: 'Vantage',
+  labs: 'Labs', // working name, renameable
   owner: 'Owner Name', // placeholder: set to the founder's name
-  tagline: 'See and fix what is leaking in your funnel.',
+  domain: 'getcomperio.com',
+  tagline: 'Find out where your leads really come from.',
   description:
-    'Throughline helps marketing teams and agencies find and fix what is leaking in their funnel, with attribution software and fixed-price audits.',
-  email: 'hello@throughline.example',
+    'Comperio helps marketing teams find out where their leads really come from, and fix the tracking that hides it, with privacy-first attribution software and fixed-price audits.',
+  email: 'hello@getcomperio.com',
   year: new Date().getFullYear(),
 };
 
-// CTA destinations are TBD. Point these at a form or scheduling link later.
+// CTA destinations are open owner decisions (contact form vs scheduling link).
+// Point these at the chosen destination later; every button follows.
 export const links = {
   bookAudit: '/services#book',
-  requestAccess: '/sightline#access',
+  requestAccess: '/vantage#access',
 };
 
 export const nav = [
   { label: 'Home', href: '/' },
-  { label: site.product, href: '/sightline' },
+  { label: site.product, href: '/vantage' },
   { label: 'Services', href: '/services' },
   { label: site.labs, href: '/labs' },
   { label: 'About', href: '/about' },
