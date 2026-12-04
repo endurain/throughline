@@ -2,6 +2,7 @@
 import { site, nav, links } from '../config/site';
 import { url, stripBase } from '../lib/url';
 import Button from './Button.astro';
+import Logo from './Logo.astro';
 
 const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -10,8 +11,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="header">
   <div class="container inner">
     <a href={url('/')} class="brand" aria-label={`${site.company} home`}>
-      <span class="mark" aria-hidden="true"></span>
-      {site.company}
+      <Logo height={24} />
     </a>
 
     <button class="toggle" aria-expanded="false" aria-controls="site-nav">
@@ -63,31 +63,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     height: 64px;
   }
 
+  // The logo's clear space (half its cap height) comes from the padding.
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: $space-2;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    font-size: 1.125rem;
-  }
-
-  .mark {
-    width: 14px;
-    height: 14px;
-    background: $navy;
-    position: relative;
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 6px;
-      height: 2px;
-      background: $orange;
-    }
+    padding: 9px 0;
+    color: $navy;
   }
 
   .toggle {

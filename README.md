@@ -12,7 +12,8 @@ npm run build    # outputs dist/ (drafts excluded)
 
 - Names, nav, CTA destinations: `src/config/site.ts`
 - Palette, type, spacing: `src/styles/_tokens.scss` (auto-injected into every SCSS block)
-- Components: `src/components/` (Header, Footer, Button, Card, Section, Hero, PostCard)
+- Components: `src/components/` (Header, Footer, Logo, Button, Card, Section, Hero, PostCard)
+- Brand: logo SVGs and usage rules in `src/assets/brand/` (README), favicons in `public/`
 - Layouts: `src/layouts/` (BaseLayout, PostLayout)
 - Labs schema: `src/content.config.ts`
 
