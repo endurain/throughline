@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 interface Props {
   label?: string;
   title: string;
@@ -16,7 +17,7 @@ const { label, title, href, cta, tone = 'salt' } = Astro.props;
   <div class="body"><slot /></div>
   {
     href && cta && (
-      <a class="link" href={href}>
+      <a class="link" href={url(href)}>
         {cta} <span aria-hidden="true">&rarr;</span>
       </a>
     )

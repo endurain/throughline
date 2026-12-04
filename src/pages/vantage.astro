@@ -1,0 +1,594 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import { site, links } from '../config/site';
+
+// Every claim on this page is held to what the plugin does and has tested.
+// Before changing one, check the plugin's docs/BUILD_LOG.md (open issues).
+
+const touches = [
+  { t: 'Mar 02 09:14', src: 'google', med: 'cpc', camp: 'brand-search' },
+  { t: 'Mar 05 13:40', src: 'linkedin', med: 'paid-social', camp: 'q1-webinar' },
+  { t: 'Mar 11 08:02', src: 'newsletter', med: 'email', camp: 'march-digest' },
+  { t: 'Mar 11 08:06', src: '(direct)', med: '(none)', camp: 'form: demo-request' },
+];
+
+const features = [
+  {
+    title: 'The full path for every lead',
+    body: 'Every campaign touch in order, for each person, plus a flow view across all of them: which channels start journeys and which ones close them.',
+  },
+  {
+    title: 'The visitors who left',
+    body: 'Traffic, drop-off and the last channel before people went quiet, not only the ones who filled in a form. A plugin that copies UTMs into a form field cannot show you this.',
+  },
+  {
+    title: 'Four attribution models, side by side',
+    body: 'First touch, last touch, linear and position-based credit per channel, from the same journeys. You see where the models agree, and where the story depends on the model.',
+  },
+  {
+    title: 'Fills the CRM fields you already have',
+    body: 'Hidden fields get the campaign under the names your forms and CRM already use. No renaming. Vantage only fills empty fields, so it never overwrites a value.',
+  },
+  {
+    title: 'Embedded Pardot and HubSpot forms',
+    body: 'An iframe form cannot be filled from your page, so Vantage adds the campaign to the iframe address before it loads. The form prefills its hidden fields from it.',
+  },
+  {
+    title: 'The form plugins you use',
+    body: 'Conversions from Contact Form 7, WPForms, Formidable Forms, Fluent Forms and Ninja Forms are recorded with no setup. Elementor Pro and Gravity Forms support is in testing.',
+  },
+  {
+    title: 'Works with page caching',
+    body: 'Nothing about a visitor is written into the page, so a cached copy is correct for everyone. The visitor ID is issued by your server on the first tracking request, which is never cached.',
+  },
+  {
+    title: 'Clean data',
+    body: 'Known crawlers, link previews, prefetches and automated browsers are filtered out, and so is your own logged-in team. A return from a checkout or sign-in page does not steal the credit.',
+  },
+  {
+    title: 'Ask your AI assistant',
+    body: 'A read-only endpoint for AI tools that speak MCP, protected with API keys. It answers with aggregate reports only: never raw rows, URLs or anything about one person.',
+  },
+];
+
+const privacy = [
+  {
+    term: 'Your database',
+    detail: 'Vantage runs inside your WordPress site and stores everything in your own database. There is no third-party tracking server.',
+  },
+  {
+    term: 'No email addresses',
+    detail: 'Vantage keeps a keyed one-way hash of each email (HMAC-SHA256), never the address. The key can live in wp-config.php instead of the database; the settings screen shows the exact line, and warns if the key goes missing or changes.',
+  },
+  {
+    term: 'Consent',
+    detail: 'Vantage waits for consent through the WordPress Consent API, or through your own banner with a simple hook. Until then it stores nothing in the browser. If a visitor withdraws consent, what Vantage stored in their browser is cleared.',
+  },
+  {
+    term: 'Retention',
+    detail: 'Keep data for three months up to three years, or forever. Anything older is purged automatically every day.',
+  },
+  {
+    term: 'Deletion and export',
+    detail: 'Requests run through the privacy tools WordPress already has (Tools > Erase / Export Personal Data). Vantage finds a person\'s records across every device they used to submit a form.',
+  },
+  {
+    term: 'Uninstall',
+    detail: 'Deleting the plugin removes its tables, settings and keys, unless you tick "keep data" first. Deactivating never deletes anything.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Does it replace GA4?',
+    a: 'No. GA4 is good at sessions, pages and audiences. Vantage answers a different question: which campaigns a specific lead touched, in order, and where the people who did not convert dropped off. Most teams run both.',
+  },
+  {
+    q: 'Do I need to rename my CRM fields?',
+    a: 'No. Tell Vantage the field names you already use (for example Original_Source) and it fills those. With no setup, it fills the standard names utm_source, utm_medium, utm_campaign, utm_term and utm_content, plus click IDs such as gclid.',
+  },
+  {
+    q: 'Will it overwrite what is already in my forms?',
+    a: 'No. Vantage only fills a field that is empty, and only adds a parameter to an iframe address if it is not there already. The plain utm_* names get the last touch, which is what they mean in GA4, HubSpot and most UTM scripts, so a field you already have keeps its meaning. For the first touch as well, give it a name of its own.',
+  },
+  {
+    q: 'Does it work with page caching?',
+    a: 'Yes. The page carries nothing about the visitor, so the cached copy everyone gets is the right one. The visitor ID comes from your server on the first tracking request, and that request is never cached.',
+  },
+  {
+    q: 'What do embedded Pardot forms need?',
+    a: 'Add the form domain (including a custom tracker domain) to the allowlist, and set the hidden fields in Pardot to prefill from the URL. Vantage puts the values in the iframe address; Pardot has to be told to read them.',
+  },
+  {
+    q: 'Is it GDPR compliant?',
+    a: 'Compliance depends on your whole setup: your banner, your privacy policy and the settings you choose. Vantage gives you the controls: consent handling, retention, deletion and export, and no stored email addresses. Crediting form leads from visitors who declined consent relies on legitimate interest; check that with your own counsel, or use "Count only".',
+  },
+];
+---
+
+<BaseLayout title={site.product} description={`${site.product}: privacy-first attribution for WordPress lead-gen sites. The full journey for every lead, in your own database.`}>
+  <Hero
+    label={`${site.product} by ${site.company}`}
+    title="Every touch, in order, for every lead."
+    subtitle={`${site.product} is privacy-first attribution you run on your own site. It shows the full path to conversion and the visitors who left, keeps the data in your own database, and never stores an email address.`}
+  >
+    <Button href={links.requestAccess}>Request access</Button>
+    <Button href="#how" variant="secondary">How it works</Button>
+  </Hero>
+
+  <Section label="Why it exists" title="The campaign gets lost before the lead reaches the CRM.">
+    <div class="why">
+      <div class="prose">
+        <p>
+          On most WordPress lead-gen sites, the campaign that brought someone in is gone by the time the lead
+          reaches Pardot or HubSpot. The visitor clicked an ad last week, came back through a search, browsed
+          to the contact page, and the form sent "Direct". Embedded Pardot forms are worse: they live on another
+          domain, so scripts on your page cannot fill their fields at all.
+        </p>
+        <p>
+          GA4 does not fill the gap. It will not hand a marketer the ordered path for one specific lead, or show
+          the visitors who never converted, in a form anyone can act on. {site.product} does both, from data you
+          own.
+        </p>
+      </div>
+      <dl class="compare mono">
+        <div><dt>Form-field plugins</dt><dd>Copy UTMs into a form. No journey, no drop-off.</dd></div>
+        <div><dt>GA4</dt><dd>Sessions and audiences. No path for a specific lead.</dd></div>
+        <div><dt>Enterprise suites</dt><dd>Powerful, and a project to implement.</dd></div>
+        <div class="here"><dt>{site.product}</dt><dd>The full journey and the drop-off, in WordPress, in your database.</dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <Section id="how" tone="tint" label="How it works" title="One person, four visits, one clear path.">
+    <div class="how">
+      <ol class="steps">
+        <li><strong>Capture.</strong> A first-party script records the campaign, ad-click ID and referring site each time someone arrives from a new source, not just the first or last time.</li>
+        <li><strong>Connect.</strong> When someone submits a form, {site.product} records the conversion and keeps a keyed one-way hash of their email, never the email itself. If the same person fills in a form on another device, both journeys join up.</li>
+        <li><strong>Show.</strong> You get the ordered path for each lead, the flow across all of them, and the visitors who left before converting.</li>
+      </ol>
+      <figure class="log" aria-label="Example touch path for one lead">
+        <figcaption class="mono">person: 9f2c…a71e &nbsp;·&nbsp; touches: 4</figcaption>
+        <table class="mono">
+          <thead>
+            <tr><th>time</th><th>source</th><th>medium</th><th>campaign</th></tr>
+          </thead>
+          <tbody>
+            {
+              touches.map((r, i) => (
+                <tr class:list={{ last: i === touches.length - 1 }}>
+                  <td>{r.t}</td>
+                  <td>{r.src}</td>
+                  <td>{r.med}</td>
+                  <td>{r.camp}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="note mono">Last-touch credit: (direct). Actual path: 3 campaigns.</p>
+      </figure>
+    </div>
+  </Section>
+
+  <Section label="What you get">
+    <div class="features">
+      {
+        features.map((f, i) => (
+          <div class="feature">
+            <span class="label">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))
+      }
+    </div>
+    <blockquote class="motto">
+      <p>{site.product} doesn't change the meaning of anything you already have.</p>
+      <footer class="mono">It makes the data you already collect reliable, without silently redefining it.</footer>
+    </blockquote>
+  </Section>
+
+  <Section id="consent" tone="tint" label="Visitors who say no" title="See what the cookie banner is costing you.">
+    <div class="consent">
+      <div class="prose">
+        <p class="pull">
+          A consent banner doesn't just hide a cookie, it hides a slice of your traffic. {site.product} can still
+          count where that traffic came from without storing anything about the person, so you can see what
+          the banner is costing you instead of guessing.
+        </p>
+        <p>
+          For visitors who decline or ignore the banner, {site.product} counts each visit by where it started (an
+          ad, an email link, another site, or a direct visit) and keeps only a number per source per hour. No
+          cookie, no ID, nothing in the browser, no IP address and no page address. The dashboard shows the
+          consent rate per channel, for example "Paid search: 1,200 visits, 58% consented".
+        </p>
+        <p>
+          On the "Full" setting, a visitor who has not consented and submits a form on the page they landed on
+          is still credited to the campaign that brought them, and the campaign goes into the form's hidden CRM
+          fields, including embedded Pardot and HubSpot forms. That relies on legitimate interest rather than
+          consent, so check it with your own counsel; "Count only" is the conservative choice.
+        </p>
+      </div>
+      <div class="settings">
+        <p class="label">Three settings</p>
+        <dl>
+          <div><dt>Count only</dt><dd>Visits counted by source. No form credit. The conservative setting.</dd></div>
+          <div><dt>Full</dt><dd>Counts, plus credit for a form sent from the landing page.</dd></div>
+          <div><dt>Nothing</dt><dd>Visitors without consent are invisible to {site.product}.</dd></div>
+        </dl>
+        <p class="fine">
+          Counts are visits, not people. A visitor who clicks to another page before submitting is not credited,
+          and a phone that closes the browser abruptly can lose a count. Form credit without consent is tested
+          with Contact Form 7, Ninja Forms, Fluent Forms and Elementor.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="Privacy and your data" title="Pseudonymous, not anonymous.">
+    <div class="privacy">
+      <div class="prose">
+        <p>
+          We want to be precise about this. {site.product} does not store email addresses. It ties repeat visits
+          together with a keyed one-way hash of the email, so the data describes the behaviour of a specific
+          person over time without holding their name or address. That makes it pseudonymous. We do not call it
+          anonymous, because it is not.
+        </p>
+      </div>
+      <dl class="facts">
+        {
+          privacy.map((p) => (
+            <div>
+              <dt>{p.term}</dt>
+              <dd>{p.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </Section>
+
+  <Section tone="tint" label="Questions" title="Common questions.">
+    <div class="faq">
+      {
+        faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Availability phrasing and the access CTA destination are open owner decisions. -->
+  <Section id="access" tone="navy" label="Status">
+    <div class="status">
+      <div>
+        <h2>Early, and available for pilots.</h2>
+        <p>
+          {site.product} runs today as a WordPress plugin. A hosted dashboard is planned. We are working with a
+          small number of teams to shape it. If your attribution reporting is a source of arguments, we would
+          like to hear from you.
+        </p>
+      </div>
+      <div class="status-actions">
+        <Button href={`mailto:${site.email}?subject=${encodeURIComponent(site.product + ' access')}`}>Request access</Button>
+        <Button href={links.bookAudit} variant="ghost-light">Or start with an audit</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style lang="scss">
+  .how {
+    display: grid;
+    gap: $space-7;
+
+    @include lg {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: start;
+    }
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: $space-5;
+
+    li {
+      counter-increment: step;
+      padding-left: $space-7;
+      position: relative;
+      color: $gray-700;
+
+      &::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 2px;
+        font-family: $font-mono;
+        font-size: 0.8125rem;
+        color: $orange;
+      }
+    }
+
+    strong {
+      color: $ink;
+    }
+  }
+
+  .log {
+    margin: 0;
+    background: $navy-deep;
+    color: $on-navy;
+    border-radius: $radius;
+    padding: $space-5;
+    overflow-x: auto;
+  }
+
+  figcaption {
+    font-size: 0.75rem;
+    color: rgba($on-navy, 0.55);
+    margin-bottom: $space-4;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 400;
+    color: rgba($on-navy, 0.5);
+    padding: 0 $space-4 $space-2 0;
+    border-bottom: 1px solid rgba($on-navy, 0.15);
+  }
+
+  td {
+    padding: $space-2 $space-4 $space-2 0;
+    border-bottom: 1px solid rgba($on-navy, 0.08);
+  }
+
+  tr.last td {
+    color: #f0a477;
+  }
+
+  .note {
+    font-size: 0.75rem;
+    color: rgba($on-navy, 0.6);
+    margin: $space-4 0 0;
+  }
+
+  .features {
+    display: grid;
+    gap: $space-6;
+
+    @include md {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-7;
+    }
+
+    @include lg {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .label {
+      color: $orange;
+    }
+
+    h3 {
+      margin-top: $space-2;
+    }
+
+    p {
+      color: $gray-700;
+      margin: 0;
+    }
+  }
+
+  .prose p {
+    font-size: 1.125rem;
+    color: $gray-700;
+  }
+
+  .status {
+    display: grid;
+    gap: $space-6;
+
+    p {
+      color: rgba($on-navy, 0.75);
+      max-width: 56ch;
+      margin: 0;
+    }
+
+    @include md {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+    }
+  }
+
+  .status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+
+    @include md {
+      justify-content: flex-end;
+    }
+  }
+
+  .why {
+    display: grid;
+    gap: $space-7;
+
+    @include lg {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .compare {
+    margin: 0;
+    border-top: $border;
+    font-size: 0.875rem;
+
+    div {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: $space-4;
+      padding: $space-3 0;
+      border-bottom: $border;
+    }
+    dt {
+      color: $gray-600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      padding-top: 2px;
+    }
+    dd {
+      margin: 0;
+      color: $gray-700;
+    }
+    .here dt {
+      color: $orange;
+    }
+    .here dd {
+      color: $ink;
+      font-weight: 600;
+    }
+  }
+
+  .feature .label {
+    color: $orange;
+  }
+
+  .motto {
+    margin: $space-8 0 0;
+    padding: $space-6 0 0;
+    border-top: $border;
+    max-width: 720px;
+
+    p {
+      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin: 0 0 $space-3;
+    }
+    footer {
+      font-size: 0.8125rem;
+      color: $gray-600;
+    }
+  }
+
+  .consent,
+  .privacy {
+    display: grid;
+    gap: $space-7;
+
+    @include lg {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .pull {
+    font-size: 1.375rem !important;
+    line-height: 1.4;
+    color: $ink !important;
+  }
+
+  .settings {
+    background: $salt;
+    border: $border;
+    padding: $space-6;
+
+    dl {
+      margin: $space-4 0 $space-5;
+    }
+    div {
+      padding: $space-3 0;
+      border-bottom: $border;
+    }
+    dt {
+      font-weight: 650;
+    }
+    dd {
+      margin: 0;
+      color: $gray-700;
+      font-size: 0.9375rem;
+    }
+  }
+
+  .fine {
+    font-size: 0.875rem;
+    color: $gray-600;
+    margin: 0;
+  }
+
+  .facts {
+    margin: 0;
+    border-top: $border;
+
+    div {
+      padding: $space-4 0;
+      border-bottom: $border;
+    }
+    dt {
+      font-weight: 650;
+      margin-bottom: $space-1;
+    }
+    dd {
+      margin: 0;
+      color: $gray-700;
+      font-size: 0.9375rem;
+    }
+  }
+
+  .faq {
+    max-width: 760px;
+    border-top: $border;
+
+    details {
+      border-bottom: $border;
+      padding: $space-4 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 1.0625rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: $space-4;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &::after {
+        content: '+';
+        font-family: $font-mono;
+        color: $orange;
+      }
+    }
+    details[open] summary::after {
+      content: '−';
+    }
+    p {
+      color: $gray-700;
+      margin: $space-3 0 0;
+      max-width: 64ch;
+    }
+  }
+</style>

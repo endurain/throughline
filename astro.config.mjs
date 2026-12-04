@@ -5,8 +5,11 @@ import { fileURLToPath } from 'node:url';
 const tokens = fileURLToPath(new URL('./src/styles/_tokens.scss', import.meta.url));
 
 export default defineConfig({
-  // Set to the production domain once known (used for canonical URLs).
-  site: 'https://throughline.example',
+  // Production domain (canonical URLs) and base path. The GitHub Pages
+  // workflow sets these for endurain.github.io/throughline until the domain
+  // points at the site.
+  site: process.env.SITE_URL || 'https://getcomperio.com',
+  base: process.env.BASE_PATH || '/',
   output: 'static',
   vite: {
     css: {

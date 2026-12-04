@@ -1,4 +1,4 @@
-# Throughline site
+# Comperio site (getcomperio.com)
 
 Astro (static) + SCSS. Labs posts are Markdown in `src/content/labs/`.
 

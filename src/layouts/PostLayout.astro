@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import { site } from '../config/site';
 import { formatDate } from '../lib/format';
+import { url } from '../lib/url';
 
 interface Props {
   post: CollectionEntry<'labs'>;
@@ -15,7 +16,7 @@ const { title, description, date, author, tags, heroImage, draft } = post.data;
 <BaseLayout title={title} description={description}>
   <article class="post">
     <header class="container head">
-      <a href="/labs" class="back mono">&larr; {site.labs}</a>
+      <a href={url('/labs')} class="back mono">&larr; {site.labs}</a>
       <div class="meta mono">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <span>{author}</span>
@@ -32,7 +33,13 @@ const { title, description, date, author, tags, heroImage, draft } = post.data;
       }
     </header>
 
-    {heroImage && <img class="hero-img" src={heroImage} alt="" />}
+    {
+      heroImage && (
+        <div class="container">
+          <img class="hero-img" src={url(heroImage)} alt="" />
+        </div>
+      )
+    }
 
     <div class="container prose">
       <slot />
@@ -41,11 +48,6 @@ const { title, description, date, author, tags, heroImage, draft } = post.data;
 </BaseLayout>
 
 <style lang="scss">
-  .head,
-  .prose {
-    max-width: calc($prose-width + 2 * $gutter);
-  }
-
   .head {
     padding-top: $space-8;
     padding-bottom: $space-6;
@@ -100,8 +102,7 @@ const { title, description, date, author, tags, heroImage, draft } = post.data;
 
   .hero-img {
     width: 100%;
-    max-width: 1040px;
-    margin: 0 auto $space-7;
+    margin: 0 0 $space-7;
     border: $border;
   }
 

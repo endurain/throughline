@@ -1,14 +1,15 @@
 ---
 import { site, nav, links } from '../config/site';
+import { url, stripBase } from '../lib/url';
 import Button from './Button.astro';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <header class="header">
   <div class="container inner">
-    <a href="/" class="brand" aria-label={`${site.company} home`}>
+    <a href={url('/')} class="brand" aria-label={`${site.company} home`}>
       <span class="mark" aria-hidden="true"></span>
       {site.company}
     </a>
@@ -23,7 +24,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
