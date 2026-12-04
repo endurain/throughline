@@ -1,12 +1,13 @@
 ---
 import { site, nav } from '../config/site';
 import { url } from '../lib/url';
+import Logo from './Logo.astro';
 ---
 
 <footer class="footer">
   <div class="container grid">
     <div class="about">
-      <a href={url('/')} class="brand">{site.company}</a>
+      <a href={url('/')} class="brand" aria-label={`${site.company} home`}><Logo height={28} /></a>
       <p>{site.tagline}</p>
       <a class="mono email" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
@@ -40,9 +41,9 @@ import { url } from '../lib/url';
   }
 
   .brand {
-    font-weight: 700;
-    font-size: 1.125rem;
-    text-decoration: none;
+    display: inline-flex;
+    padding: 10px 0;
+    color: $salt;
   }
 
   .about p {
