@@ -1,47 +1,57 @@
-# Build the site and publish it to GitHub Pages on every push to main.
-# One-time setup: Settings > Pages > Source: "GitHub Actions".
+# Build and check the site on every pull request; publish to GitHub Pages on
+# push to main (or when run by hand from the Actions tab).
+#
+# The "check" job is a required status check on main: a pull request can't
+# merge until the build passes and scripts/check-site.mjs finds no broken
+# links or content-rule breaks.
 #
 # Until getcomperio.com points at GitHub, the site is served at
 # https://endurain.github.io/throughline/ (SITE_URL + BASE_PATH below).
 # When the domain is ready: set the custom domain in Settings > Pages, then set
 # SITE_URL to https://getcomperio.com and BASE_PATH to /.
-name: Deploy to GitHub Pages
+name: Site
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SITE_URL: https://endurain.github.io
+  BASE_PATH: /throughline
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-    env:
-      SITE_URL: https://endurain.github.io
-      BASE_PATH: /throughline
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - run: npm run check
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
-    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

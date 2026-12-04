@@ -28,11 +28,12 @@ heroImage: /images/labs/example.png   # optional, file in public/
 draft: false                          # true = dev only
 ```
 
-## Cloudflare Pages
+## Checks and deploy
 
-- Framework preset: Astro
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Environment variable: `NODE_VERSION=22`
+```sh
+npm run build && npm run check   # broken links, content rules from the brief
+```
 
-`sass` is a dev dependency, so SCSS compiles during `astro build` on Cloudflare. No separate CSS step.
+`.github/workflows/pages.yml` runs the same check on every pull request (required to merge) and publishes `main` to GitHub Pages at https://endurain.github.io/throughline/. Internal links go through `url()` in `src/lib/url.ts` so they work under that base path. Agents: see `CLAUDE.md`.
+
+To move to getcomperio.com (GitHub Pages or Cloudflare Pages), set `SITE_URL=https://getcomperio.com` and `BASE_PATH=/` in the build. Cloudflare Pages: preset Astro, build `npm run build && npm run check`, output `dist`, `NODE_VERSION=22`.
