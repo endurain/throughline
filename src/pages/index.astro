@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DictionaryHero from '../components/DictionaryHero.astro';
 import Section from '../components/Section.astro';
+import { url } from '../lib/url';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import { site, links } from '../config/site';
@@ -48,7 +49,7 @@ const problems = [
     etymology="comperiō"
     partOfSpeech="verb"
     definition="to learn, discover, ascertain or find out."
-    bridge="Which is the whole job. Comperio helps marketing teams find out where their leads really come from, and fix the tracking that hides it."
+    bridge="Comperio helps marketing teams find out where their leads really come from, and fix the tracking that hides it."
   >
     <Button href={links.bookAudit}>Book an audit</Button>
     <Button href="/vantage" variant="secondary">Explore {site.product}</Button>
@@ -111,7 +112,7 @@ const problems = [
         <div><dt>Stack</dt><dd>GA4, GTM, Pardot, Salesforce, HubSpot, WordPress</dd></div>
         <div><dt>Case studies</dt><dd>Coming soon</dd></div>
       </dl>
-      <a class="more" href="/about">Read the story &rarr;</a>
+      <a class="more" href={url('/about')}>Read the story &rarr;</a>
     </div>
   </Section>
 

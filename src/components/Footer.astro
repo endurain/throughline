@@ -1,18 +1,19 @@
 ---
 import { site, nav } from '../config/site';
+import { url } from '../lib/url';
 ---
 
 <footer class="footer">
   <div class="container grid">
     <div class="about">
-      <a href="/" class="brand">{site.company}</a>
+      <a href={url('/')} class="brand">{site.company}</a>
       <p>{site.tagline}</p>
       <a class="mono email" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
     <nav aria-label="Footer">
       <span class="label">Site</span>
       <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
   </div>

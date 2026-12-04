@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import { site } from '../config/site';
 import { formatDate } from '../lib/format';
+import { url } from '../lib/url';
 
 interface Props {
   post: CollectionEntry<'labs'>;
@@ -15,7 +16,7 @@ const { title, description, date, author, tags, heroImage, draft } = post.data;
 <BaseLayout title={title} description={description}>
   <article class="post">
     <header class="container head">
-      <a href="/labs" class="back mono">&larr; {site.labs}</a>
+      <a href={url('/labs')} class="back mono">&larr; {site.labs}</a>
       <div class="meta mono">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <span>{author}</span>
@@ -35,7 +36,7 @@ const { title, description, date, author, tags, heroImage, draft } = post.data;
     {
       heroImage && (
         <div class="container">
-          <img class="hero-img" src={heroImage} alt="" />
+          <img class="hero-img" src={url(heroImage)} alt="" />
         </div>
       )
     }

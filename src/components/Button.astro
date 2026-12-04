@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 interface Props {
   href: string;
   variant?: 'primary' | 'navy' | 'secondary' | 'ghost-light';
@@ -8,7 +9,7 @@ interface Props {
 const { href, variant = 'primary', size = 'md' } = Astro.props;
 ---
 
-<a href={href} class:list={['btn', variant, size]}><slot /></a>
+<a href={url(href)} class:list={['btn', variant, size]}><slot /></a>
 
 <style lang="scss">
   .btn {

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../lib/format';
+import { url } from '../lib/url';
 
 interface Props {
   post: CollectionEntry<'labs'>;
@@ -11,8 +12,8 @@ const { title, description, date, tags, heroImage } = post.data;
 ---
 
 <article class="post">
-  <a href={`/labs/${post.id}`} class="wrap">
-    {heroImage && <img src={heroImage} alt="" loading="lazy" />}
+  <a href={url(`/labs/${post.id}`)} class="wrap">
+    {heroImage && <img src={url(heroImage)} alt="" loading="lazy" />}
     <div class="meta mono">
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
       {tags[0] && <span class="tag">{tags[0]}</span>}
