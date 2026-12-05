@@ -20,6 +20,18 @@ plans, customer names, personal details, credentials).
    https://endurain.github.io/throughline/ (getcomperio.com once its DNS is set;
    see the comment at the top of the workflow).
 
+## When something bad reaches the live site
+
+1. Find the merged pull request that caused it and use GitHub's **Revert**
+   button on it (or `gh pr revert`, or a new branch with `git revert`). That
+   opens a pull request undoing the change.
+2. The check runs; the owner merges; the site redeploys from `main` in about a
+   minute. Confirm the live page.
+3. Then fix forward in a normal pull request.
+
+Never `git reset` or force-push `main` to undo something: it's protected
+against that, and a revert keeps history and everyone's copies intact.
+
 If the check fails on a content rule, fix the wording. Don't loosen
 `scripts/check-site.mjs` to get a pass; change a rule only when the owner asks,
 and say so in the pull request.
