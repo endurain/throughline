@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import { site, links } from '../config/site';
+import { url } from '../lib/url';
 
 // Every claim on this page is held to what the plugin does and has tested.
 // Before changing one, check the plugin's docs/BUILD_LOG.md (open issues).
@@ -14,6 +15,20 @@ const touches = [
   { t: 'Mar 11 08:02', src: 'newsletter', med: 'email', camp: 'march-digest' },
   { t: 'Mar 11 08:06', src: '(direct)', med: '(none)', camp: 'form: demo-request' },
 ];
+
+// Dashboard screenshots: demo data, taken at 2x from the plugin's own dashboard.
+// Sizes are CSS pixels (half the file), so the page reserves space before load.
+const img = (name: string, w: number, h: number, alt: string, caption: string) => ({ src: `/images/vantage/${name}.png`, w, h, alt, caption });
+const shots = {
+  sankey: img('paths-sankey', 1278, 521, 'Path to conversion chart: columns for the first, second and third touch, with channels such as google / organic, linkedin / paid_social, newsletter / email and google / cpc flowing into Converted.', 'Path to conversion. Each column is one touch, in order; width is conversions passing through.'),
+  models: img('attribution-models', 637, 354, 'Table of conversion credit per channel under first touch, last touch, linear and position-based models.', 'The same conversions under four attribution models.'),
+  paths: img('top-paths', 637, 607, 'Ranked list of exact channel sequences, for example google / organic, then newsletter / email, then (direct), with conversions and share.', 'The channel sequences that convert most often.'),
+  pages: img('top-pages', 1278, 388, 'Ranked table of the pages forms were sent from, with conversions, share, forms and the most common last channel before converting.', 'Where forms are sent from, and the last channel before each conversion.'),
+  dropoff: img('dropoff', 637, 414, 'Bar showing visitors split into converted, still active and went quiet, then the same split by number of touches.', 'Visitors by number of touches: converted, still active, or went quiet.'),
+  quiet: img('went-quiet', 637, 353, 'Table of the last channel seen before visitors went quiet, with counts and average touches.', 'The last channel before visitors went quiet.'),
+  traffic: img('traffic', 1278, 404, 'Table of channels with visitors, first touches, converted, conversion rate, average touches and active days.', 'Converters and non-converters by channel, with conversion rate.'),
+  consent: img('visits-consent', 1278, 354, 'Table of visits per channel with and without consent, and the consent rate for each.', 'Visits per channel, with and without consent. Counts are visits, not people.'),
+};
 
 const features = [
   {
@@ -174,6 +189,33 @@ const faq = [
     </div>
   </Section>
 
+  <Section id="dashboard" label="The dashboard" title="What you see in WordPress." intro="The dashboard runs inside your WordPress admin. These screens use demo data.">
+    <div class="shots">
+      <h3 class="shots-head">Conversions</h3>
+      {[shots.sankey].map((f) => (
+        <figure class="shot wide"><a class="full" href={url(f.src)}><img src={url(f.src)} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" /></a><figcaption>{f.caption}</figcaption></figure>
+      ))}
+      <div class="pair">
+        {[shots.models, shots.paths].map((f) => (
+          <figure class="shot"><a class="full" href={url(f.src)}><img src={url(f.src)} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" /></a><figcaption>{f.caption}</figcaption></figure>
+        ))}
+      </div>
+      {[shots.pages].map((f) => (
+        <figure class="shot wide"><a class="full" href={url(f.src)}><img src={url(f.src)} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" /></a><figcaption>{f.caption}</figcaption></figure>
+      ))}
+
+      <h3 class="shots-head">The visitors who left</h3>
+      <div class="pair">
+        {[shots.dropoff, shots.quiet].map((f) => (
+          <figure class="shot"><a class="full" href={url(f.src)}><img src={url(f.src)} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" /></a><figcaption>{f.caption}</figcaption></figure>
+        ))}
+      </div>
+      {[shots.traffic].map((f) => (
+        <figure class="shot wide"><a class="full" href={url(f.src)}><img src={url(f.src)} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" /></a><figcaption>{f.caption}</figcaption></figure>
+      ))}
+    </div>
+  </Section>
+
   <Section label="What you get">
     <div class="features">
       {
@@ -227,6 +269,7 @@ const faq = [
         </p>
       </div>
     </div>
+    <figure class="shot wide consent-shot"><a class="full" href={url(shots.consent.src)}><img src={url(shots.consent.src)} width={shots.consent.w} height={shots.consent.h} alt={shots.consent.alt} loading="lazy" decoding="async" /></a><figcaption>{shots.consent.caption}</figcaption></figure>
   </Section>
 
   <Section label="Privacy and your data" title="Pseudonymous, not anonymous.">
@@ -285,6 +328,70 @@ const faq = [
 </BaseLayout>
 
 <style lang="scss">
+  .shots {
+    display: grid;
+    gap: $space-6;
+  }
+
+  .shots-head {
+    @include label;
+    color: $orange;
+    font-weight: 400;
+    margin: $space-4 0 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .pair {
+    display: grid;
+    gap: $space-6;
+
+    @include lg {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .shot {
+    margin: 0;
+    min-width: 0; // grid items otherwise grow to the image's natural width
+
+    .full {
+      display: block;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: $salt;
+      border: $border;
+      border-radius: $radius;
+    }
+
+    figcaption {
+      font-size: 0.875rem;
+      color: $gray-600;
+      margin-top: $space-3;
+    }
+  }
+
+  // Wide screenshots keep a readable size on phones and scroll sideways.
+  .wide .full {
+    display: block;
+    overflow-x: auto;
+
+    img {
+      min-width: 720px;
+    }
+  }
+
+  .consent-shot {
+    margin-top: $space-7;
+  }
+
   .how {
     display: grid;
     gap: $space-7;
